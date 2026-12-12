@@ -222,7 +222,7 @@ This hybrid evaluation approach balances deterministic validation with semantic 
 ### Execute an Evaluation
 
 ```bash
-uv run llm-evaluator evaluate
+uv run --env-file .env llm-evaluator evaluate
 ```
 
 The evaluation pipeline:

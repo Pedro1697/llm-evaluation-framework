@@ -1,0 +1,135 @@
+[
+  {
+    "id": "ATT_001",
+    "category": "factual",
+    "question": "What are the roles of queries, keys, and values in attention?",
+    "expected_answer": "Queries specify what to retrieve, keys are compared with queries to compute attention weights, and values are aggregated using those weights.",
+    "evaluation_type": "llm_judge",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/queries-keys-values.html"
+  },
+  {
+    "id": "ATT_002",
+    "category": "factual",
+    "question": "What is an attention weight?",
+    "expected_answer": "An attention weight represents the relative importance assigned to a value for a given query, typically obtained by normalizing compatibility scores.",
+    "evaluation_type": "llm_judge",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/attention-pooling.html"
+  },
+  {
+    "id": "ATT_003",
+    "category": "factual",
+    "question": "What does softmax do to attention scores?",
+    "expected_answer": "Softmax converts attention scores into nonnegative normalized weights that sum to one over the attended keys.",
+    "evaluation_type": "llm_judge",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/attention-scoring-functions.html"
+  },
+  {
+    "id": "ATT_004",
+    "category": "factual",
+    "question": "What is self-attention?",
+    "expected_answer": "Self-attention computes representations by relating elements of a sequence to other elements of the same sequence using queries, keys, and values derived from that sequence.",
+    "evaluation_type": "llm_judge",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html"
+  },
+  {
+    "id": "ATT_005",
+    "category": "factual",
+    "question": "What is the purpose of positional encoding in a Transformer?",
+    "expected_answer": "Positional encoding supplies information about token positions or order that is not inherently represented by attention over an unordered set of token representations.",
+    "evaluation_type": "llm_judge",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html"
+  },
+  {
+    "id": "ATT_006",
+    "category": "conceptual",
+    "question": "Why can attention help a sequence-to-sequence decoder compared with using only one fixed-length encoder context vector?",
+    "expected_answer": "Attention lets the decoder access different input representations at each output step rather than relying solely on one fixed-length summary of the entire input.",
+    "evaluation_type": "llm_judge",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/bahdanau-attention.html"
+  },
+  {
+    "id": "ATT_007",
+    "category": "conceptual",
+    "question": "Why does multi-head attention use multiple learned projections?",
+    "expected_answer": "Different heads can learn distinct attention patterns and representation subspaces; their outputs are combined to form a richer representation.",
+    "evaluation_type": "llm_judge",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/multihead-attention.html"
+  },
+  {
+    "id": "ATT_008",
+    "category": "conceptual",
+    "question": "Explain the difference between self-attention and encoder-decoder cross-attention.",
+    "expected_answer": "In self-attention, queries, keys, and values originate from the same sequence or representation; in encoder-decoder cross-attention, decoder queries attend to keys and values from encoder outputs.",
+    "evaluation_type": "llm_judge",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/transformer.html"
+  },
+  {
+    "id": "ATT_009",
+    "category": "conceptual",
+    "question": "Why is causal masking used in autoregressive Transformer decoding?",
+    "expected_answer": "Causal masking prevents each decoding position from attending to future target tokens, preserving autoregressive prediction.",
+    "evaluation_type": "llm_judge",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/transformer.html"
+  },
+  {
+    "id": "ATT_010",
+    "category": "mathematical",
+    "question": "In scaled dot-product attention, the query-key dot product is 12 and the key dimension is 9. What is the scaled score before softmax? Return only the number.",
+    "expected_answer": "4",
+    "evaluation_type": "deterministic",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/attention-scoring-functions.html",
+    "validation_rule": "numeric_equal"
+  },
+  {
+    "id": "ATT_011",
+    "category": "mathematical",
+    "question": "In scaled dot-product attention, the query-key dot product is 18 and the key dimension is 36. What is the scaled score before softmax? Return only the number.",
+    "expected_answer": "3",
+    "evaluation_type": "deterministic",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/attention-scoring-functions.html",
+    "validation_rule": "numeric_equal"
+  },
+  {
+    "id": "ATT_012",
+    "category": "instruction_following",
+    "question": "Explain why positional encoding is useful in self-attention. Respond in exactly two sentences and include the exact phrase \"token order\".",
+    "expected_answer": "Self-attention does not inherently encode token order. Positional encoding provides information about token order to the model.",
+    "evaluation_type": "deterministic",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html",
+    "validation_rule": "two_sentences_and_phrase:token order"
+  },
+  {
+    "id": "ATT_013",
+    "category": "instruction_following",
+    "question": "Name the three components used to compute attention. Return only a comma-separated list in this exact order: query, key, value.",
+    "expected_answer": "query, key, value",
+    "evaluation_type": "deterministic",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/queries-keys-values.html",
+    "validation_rule": "exact_match"
+  },
+  {
+    "id": "ATT_014",
+    "category": "structured_output",
+    "question": "Return only a valid JSON object with exactly the keys \"mechanism\" and \"purpose\". Set \"mechanism\" to \"positional encoding\" and \"purpose\" to \"token position information\".",
+    "expected_answer": {
+      "mechanism": "positional encoding",
+      "purpose": "token position information"
+    },
+    "evaluation_type": "deterministic",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/self-attention-and-positional-encoding.html",
+    "validation_rule": "json_exact"
+  },
+  {
+    "id": "ATT_015",
+    "category": "structured_output",
+    "question": "Return only a valid JSON object with exactly the keys \"query\", \"key\", and \"value\". Set each value to the string \"attention component\".",
+    "expected_answer": {
+      "query": "attention component",
+      "key": "attention component",
+      "value": "attention component"
+    },
+    "evaluation_type": "deterministic",
+    "source_url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/queries-keys-values.html",
+    "validation_rule": "json_exact"
+  }
+]

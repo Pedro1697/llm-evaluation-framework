@@ -1,4 +1,4 @@
-from .evaluation_models import EvaluationResult
+from ..evaluation.evaluation_models import EvaluationResult
 from .metrics_models import EvaluationMetrics
 import logging
 

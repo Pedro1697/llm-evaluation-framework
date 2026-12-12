@@ -1,8 +1,8 @@
 import pytest
 
 from llm_evaluator.config import QualityGateConfig
-from llm_evaluator.quality_gate import evaluate_quality_gate
-from llm_evaluator.regression_models import (
+from llm_evaluator.regression.quality_gate import evaluate_quality_gate
+from llm_evaluator.regression.regression_models import (
     RunComparison,
     CaseComparison
 )

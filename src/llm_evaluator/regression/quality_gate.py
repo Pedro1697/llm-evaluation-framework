@@ -1,4 +1,4 @@
-from .config import QualityGateConfig
+from ..config import QualityGateConfig
 from .quality_gate_models import QualityGateResult
 from .regression_models import RunComparison
 from math import isclose

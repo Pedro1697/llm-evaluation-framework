@@ -1,8 +1,8 @@
 import pytest
 from unittest.mock import patch
-from llm_evaluator.models import GoldenTestCase
-from llm_evaluator.judge_models import JudgeResult
-from llm_evaluator.llm_judge import create_judge
+from llm_evaluator.dataset.models import GoldenTestCase
+from llm_evaluator.evaluation.judge_models import JudgeResult
+from llm_evaluator.evaluation.llm_judge import create_judge
 
 
 @pytest.fixture
@@ -22,8 +22,8 @@ def valid_test_case():
 def mocked_judge():
     model_name = "test-judge-model"
 
-    with patch("llm_evaluator.llm_judge.ChatAnthropic") as mock_chat, \
-         patch("llm_evaluator.llm_judge.ChatPromptTemplate") as mock_prompt:
+    with patch("llm_evaluator.evaluation.llm_judge.ChatAnthropic") as mock_chat, \
+         patch("llm_evaluator.evaluation.llm_judge.ChatPromptTemplate") as mock_prompt:
 
         mock_llm = mock_chat.return_value
 

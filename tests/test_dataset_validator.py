@@ -1,6 +1,6 @@
 import pytest
-from llm_evaluator.dataset_validator import validate_dataset
-from llm_evaluator.models import GoldenTestCase
+from llm_evaluator.dataset.dataset_validator import validate_dataset
+from llm_evaluator.dataset.models import GoldenTestCase
 from pydantic import ValidationError
 cases_to_validate = [
   {

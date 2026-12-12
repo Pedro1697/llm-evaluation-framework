@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import patch
 from langchain_core.messages import AIMessage
-from llm_evaluator.target_llm import create_generator
+from llm_evaluator.generation.target_llm import create_generator
 
 
 def test_generate_answer_success():
@@ -11,7 +11,7 @@ def test_generate_answer_success():
     question = "What is an attention mechanism?"
     model_name = "test-model"
 
-    with patch("llm_evaluator.target_llm.ChatAnthropic") as mock_chat:
+    with patch("llm_evaluator.generation.target_llm.ChatAnthropic") as mock_chat:
         mock_llm = mock_chat.return_value
 
         mock_llm.invoke.return_value = AIMessage(
@@ -32,7 +32,7 @@ def test_generate_answer_api_failure():
     question = "What is an attention mechanism?"
     model_name = "test-model"
 
-    with patch("llm_evaluator.target_llm.ChatAnthropic") as mock_chat:
+    with patch("llm_evaluator.generation.target_llm.ChatAnthropic") as mock_chat:
         mock_llm = mock_chat.return_value
 
         mock_llm.invoke.side_effect = RuntimeError("API timeout")

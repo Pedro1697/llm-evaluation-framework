@@ -1,5 +1,5 @@
-from llm_evaluator.reporting import format_comparison_report
-from llm_evaluator.regression_models import RunComparison, CaseComparison
+from llm_evaluator.reporting.reporting import format_comparison_report
+from llm_evaluator.regression.regression_models import RunComparison, CaseComparison
 import pytest
 
 

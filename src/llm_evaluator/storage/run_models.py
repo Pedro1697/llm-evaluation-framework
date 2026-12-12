@@ -1,8 +1,8 @@
 from pydantic import BaseModel, Field, model_validator
 from datetime import datetime
 from uuid import uuid4
-from .evaluation_models import EvaluationResult
-from .metrics_models import EvaluationMetrics
+from ..evaluation.evaluation_models import EvaluationResult
+from ..metrics.metrics_models import EvaluationMetrics
 
 class EvaluationRun(BaseModel):
     run_id: str = Field(

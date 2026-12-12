@@ -1,4 +1,4 @@
-from .models import GoldenTestCase
+from ..dataset.models import GoldenTestCase
 from .evaluation_models import EvaluationResult
 from .deterministic_evaluator import evaluate_deterministic
 from langsmith import traceable, get_current_run_tree

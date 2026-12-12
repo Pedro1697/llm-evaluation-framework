@@ -5,7 +5,7 @@ from llm_evaluator.main import parse_arguments, main
 from llm_evaluator.config import EvaluationConfig
 from llm_evaluator.main import run_evaluation
 from llm_evaluator.config import QualityGateConfig
-from llm_evaluator.quality_gate_models import QualityGateResult
+from llm_evaluator.regression.quality_gate_models import QualityGateResult
 from llm_evaluator.main import run_comparison
 
 def test_parse_evaluate_command():

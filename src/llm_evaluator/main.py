@@ -1,22 +1,22 @@
-from .json_loader import load_dataset
+from .dataset.json_loader import load_dataset
 from .config import EvaluationConfig, QualityGateConfig
-from .dataset_validator import validate_dataset
-from .response_generator import generate_responses
-from .target_llm import create_generator
-from .evaluation_runner import evaluate_dataset
-from .metrics_calculator import calculate_metrics
-from .run_models import EvaluationRun
-from .run_storage import save_run, load_run
-from .regression_engine import compare_runs
-from .reporting import format_comparison_report
+from .dataset.dataset_validator import validate_dataset
+from .generation.response_generator import generate_responses
+from .generation.target_llm import create_generator
+from .evaluation.evaluation_runner import evaluate_dataset
+from .metrics.metrics_calculator import calculate_metrics
+from .storage.run_models import EvaluationRun
+from .storage.run_storage import save_run, load_run
+from .regression.regression_engine import compare_runs
+from .reporting.reporting import format_comparison_report
 from datetime import datetime, timezone
 from pathlib import Path
 import argparse
 import sys
 from langsmith import traceable, get_current_run_tree
-from .llm_judge import create_judge
-from .quality_gate import evaluate_quality_gate
-from .quality_gate_models import QualityGateResult
+from .evaluation.llm_judge import create_judge
+from .regression.quality_gate import evaluate_quality_gate
+from .regression.quality_gate_models import QualityGateResult
 
 
 @traceable(name="evaluation_run",run_type="chain")

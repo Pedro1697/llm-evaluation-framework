@@ -1,8 +1,8 @@
 import pytest
 from unittest.mock import patch, call, Mock
-from llm_evaluator.evaluation_runner import evaluate_dataset
-from llm_evaluator.models import GoldenTestCase
-from llm_evaluator.evaluation_models import EvaluationResult
+from llm_evaluator.evaluation.evaluation_runner import evaluate_dataset
+from llm_evaluator.dataset.models import GoldenTestCase
+from llm_evaluator.evaluation.evaluation_models import EvaluationResult
 
 
 dataset = [
@@ -63,7 +63,7 @@ def test_evaluate_dataset_success():
     ]
 
     with patch(
-        "llm_evaluator.evaluation_runner.evaluate_test_case"
+        "llm_evaluator.evaluation.evaluation_runner.evaluate_test_case"
     ) as mock_evaluator:
 
         mock_evaluator.side_effect = expected_result
@@ -90,7 +90,7 @@ def test_evaluate_missing_answers():
     mock_judge = Mock()
 
     with patch(
-        "llm_evaluator.evaluation_runner.evaluate_test_case"
+        "llm_evaluator.evaluation.evaluation_runner.evaluate_test_case"
     ) as mock_evaluator:
 
         with pytest.raises(ValueError, match="ATT_002"):
@@ -108,7 +108,7 @@ def test_evaluate_dataset_exception():
     mock_judge = Mock()
 
     with patch(
-        "llm_evaluator.evaluation_runner.evaluate_test_case"
+        "llm_evaluator.evaluation.evaluation_runner.evaluate_test_case"
     ) as mock_evaluator:
 
         mock_evaluator.side_effect = RuntimeError(

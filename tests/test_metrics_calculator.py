@@ -1,6 +1,6 @@
-from llm_evaluator.metrics_calculator import calculate_metrics
-from llm_evaluator.evaluation_models import EvaluationResult
-from llm_evaluator.metrics_models import EvaluationMetrics
+from llm_evaluator.metrics.metrics_calculator import calculate_metrics
+from llm_evaluator.evaluation.evaluation_models import EvaluationResult
+from llm_evaluator.metrics.metrics_models import EvaluationMetrics
 from copy import deepcopy
 import pytest
 

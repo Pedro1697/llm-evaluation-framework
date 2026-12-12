@@ -1,6 +1,6 @@
 import pytest
 from pydantic import ValidationError
-from llm_evaluator.quality_gate_models import QualityGateResult
+from llm_evaluator.regression.quality_gate_models import QualityGateResult
 
 
 @pytest.mark.parametrize(

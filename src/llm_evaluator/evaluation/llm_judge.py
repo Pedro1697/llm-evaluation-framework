@@ -2,7 +2,7 @@ from langchain_anthropic import ChatAnthropic
 from dotenv import load_dotenv
 from .judge_models import JudgeResult, system_prompt
 from langchain_core.prompts import ChatPromptTemplate
-from .models import GoldenTestCase
+from ..dataset.models import GoldenTestCase
 from collections.abc import Callable
 
 load_dotenv()

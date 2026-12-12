@@ -1,9 +1,9 @@
 import pytest
 from unittest.mock import patch, Mock
-from llm_evaluator.evaluation_router import evaluate_test_case
-from llm_evaluator.models import GoldenTestCase
-from llm_evaluator.evaluation_models import EvaluationResult
-from llm_evaluator.judge_models import JudgeResult
+from llm_evaluator.evaluation.evaluation_router import evaluate_test_case
+from llm_evaluator.dataset.models import GoldenTestCase
+from llm_evaluator.evaluation.evaluation_models import EvaluationResult
+from llm_evaluator.evaluation.judge_models import JudgeResult
 
 
 deterministic_data = GoldenTestCase(
@@ -43,7 +43,7 @@ def test_router_deterministic():
     )
 
     with patch(
-        "llm_evaluator.evaluation_router.evaluate_deterministic"
+        "llm_evaluator.evaluation.evaluation_router.evaluate_deterministic"
     ) as mock_evaluator:
 
         mock_evaluator.return_value = True
@@ -110,7 +110,7 @@ def test_router_deterministic_fails():
     )
 
     with patch(
-        "llm_evaluator.evaluation_router.evaluate_deterministic"
+        "llm_evaluator.evaluation.evaluation_router.evaluate_deterministic"
     ) as mock_evaluator:
 
         mock_evaluator.return_value = False

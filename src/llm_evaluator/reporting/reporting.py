@@ -1,4 +1,4 @@
-from .regression_models import RunComparison
+from ..regression.regression_models import RunComparison
 
 def format_comparison_report(comparison:RunComparison) -> str:
     report_lines = [

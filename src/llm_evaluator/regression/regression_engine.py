@@ -1,7 +1,7 @@
 from collections import Counter
-from .run_models import EvaluationRun
+from ..storage.run_models import EvaluationRun
 from .regression_models import RunComparison, CaseComparison
-from .evaluation_models import EvaluationResult
+from ..evaluation.evaluation_models import EvaluationResult
 
 
 def compare_runs(

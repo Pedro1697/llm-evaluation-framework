@@ -1,6 +1,6 @@
 import pytest
 from pydantic import ValidationError
-from llm_evaluator.metrics_models import EvaluationMetrics
+from llm_evaluator.metrics.metrics_models import EvaluationMetrics
 
 
 

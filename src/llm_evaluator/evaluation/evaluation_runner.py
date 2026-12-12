@@ -1,4 +1,4 @@
-from .models import GoldenTestCase
+from ..dataset.models import GoldenTestCase
 from .evaluation_models import EvaluationResult
 from .evaluation_router import evaluate_test_case
 from langsmith import traceable

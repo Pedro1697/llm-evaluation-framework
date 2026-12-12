@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from .models import GoldenTestCase
+from ..dataset.models import GoldenTestCase
 
 def generate_responses(
         test_cases: list[GoldenTestCase],

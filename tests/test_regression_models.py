@@ -1,6 +1,6 @@
 import pytest
 from pydantic import ValidationError
-from llm_evaluator.regression_models import CaseComparison, RunComparison
+from llm_evaluator.regression.regression_models import CaseComparison, RunComparison
 
 @pytest.mark.parametrize(
     "baseline_passed,candidate_passed,status",

@@ -1,5 +1,5 @@
-from llm_evaluator.response_generator import generate_responses
-from llm_evaluator.models import GoldenTestCase
+from llm_evaluator.generation.response_generator import generate_responses
+from llm_evaluator.dataset.models import GoldenTestCase
 from unittest.mock import Mock
 import pytest
 

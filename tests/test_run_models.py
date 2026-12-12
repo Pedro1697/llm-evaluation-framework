@@ -1,9 +1,9 @@
 import pytest
 from datetime import datetime,timezone
 from pydantic import ValidationError
-from llm_evaluator.run_models import EvaluationRun
-from llm_evaluator.evaluation_models import EvaluationResult
-from llm_evaluator.metrics_models import EvaluationMetrics
+from llm_evaluator.storage.run_models import EvaluationRun
+from llm_evaluator.evaluation.evaluation_models import EvaluationResult
+from llm_evaluator.metrics.metrics_models import EvaluationMetrics
 from uuid import UUID
 
 

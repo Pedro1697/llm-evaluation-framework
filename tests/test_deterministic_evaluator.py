@@ -1,5 +1,5 @@
 import pytest
-from llm_evaluator.deterministic_evaluator import numeric_equal, exact_match, json_exact, two_sentences_and_phrase, evaluate_deterministic
+from llm_evaluator.evaluation.deterministic_evaluator import numeric_equal, exact_match, json_exact, two_sentences_and_phrase, evaluate_deterministic
 
 @pytest.mark.parametrize(
     "expected,actual,result",
